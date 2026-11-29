@@ -26,10 +26,10 @@ int charger_graphe(const char *f, Graphe* G);
 void afficher_triplets(const Graphe* G);
 void afficher_matrice(const Graphe* G);
 int verifier_ordonnancement(const Graphe* G);
-void rang(const Graphe* G);
-void calendrier_tot(const Graphe* G);
-void calendrier_tard(const Graphe* G);
-void marges(const Graphe* G);
+void rang( Graphe* G);
+void calendrier_tot( Graphe* G);
+void calendrier_tard( Graphe* G);
+void marges(Graphe* G);
 void afficher_chemin_critique(const Graphe* G);
 
 #endif //G6_PROJRTAUTOMATE_GRAPHE_H
