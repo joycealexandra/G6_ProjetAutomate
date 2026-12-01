@@ -35,14 +35,13 @@ void afficher_triplets(const Graphe* G)
 
 }
 
-int verifier_ordonnancement(const Graphe* G)
+
+int verifier_entree(const Graphe* G)
 {
     int nb_sommets = G->nb_taches + 2;
-    int deg_entrant[max_sommets] = {0};
-    int supprime[max_sommets] = {0};
-    int nb_supprimes = 0;
 
-    int nb_entrees = 0,nb_sorties=0;
+
+    int nb_entrees = 0;
     for (int j = 0; j < nb_sommets; j++)
     {
         int nb_pred = 0;
@@ -57,14 +56,11 @@ int verifier_ordonnancement(const Graphe* G)
 
         }
     }
+    return nb_entrees;
+}
+  int verifier_sorties(const Graphe* G){
+    int nb_sommets = G->nb_taches + 2,nb_sorties=0;
 
-    if (nb_entrees == 1)
-        printf("Il y a un seul point d'entree, \n");
-    else
-    {
-        printf("Erreur : il y a %d point(s) d'entree\n", nb_entrees);
-        return 0;
-    }
     for (int k = 0; k < nb_sommets; k++)
     {
         int nb_suc = 0;
@@ -79,12 +75,94 @@ int verifier_ordonnancement(const Graphe* G)
             nb_sorties++;
 
     }
-    if (nb_sorties == 1)
-        printf("il y'a une seule sortie\n");
-    else
-    {
-        printf("Erreur : il y a %d sortie\n", nb_sorties);
-        return 0;
-    }
+   return nb_sorties;
+}
+
+
+
+int verifier_circuit(const Graphe* G){
+        int nb_sommets = G->nb_taches + 2;
+        int deg_entrant[max_sommets] = {0};
+        int supprime[max_sommets] = {0};
+        int nb_supprimes = 0;
+
+        // Calcul du degre entrant initial de chaque sommet j
+        for (int i = 0; i < nb_sommets; i++)
+        {
+            for (int j = 0; j < nb_sommets; j++)
+            {
+                if (G->matrice[i][j] != PAS_D_ARC)
+                {
+                    deg_entrant[j]++;
+                }
+            }
+        }
+
+        while (nb_supprimes < nb_sommets)
+        {
+            int entrees[max_sommets];
+            int nb_entrees_tour = 0;
+
+            for (int j = 0; j < nb_sommets; j++)
+            {
+                if (supprime[j] == 0 && deg_entrant[j] == 0)
+                {
+                    entrees[nb_entrees_tour] = j;
+                    nb_entrees_tour++;
+                }
+            }
+
+            if (nb_entrees_tour == 0)
+            {
+                return 0; // Circuit detecte
+            }
+
+            for (int i = 0; i < nb_entrees_tour; i++)
+            {
+                int u = entrees[i];
+                supprime[u] = 1;
+                nb_supprimes++;
+
+                for (int v = 0; v < nb_sommets; v++)
+                {
+                    if (G->matrice[u][v] != PAS_D_ARC)
+                    {
+                        deg_entrant[v]--;
+                    }
+                }
+            }
+        }
+
+        return 1;
     }
 
+
+int verifier_arc_negatifs(const Graphe* G){
+    int sommets = G->nb_taches + 2;
+    for (int i = 0; i < sommets; i++)
+    {
+        for (int j = 0; j < sommets; j++)
+        {
+            if (G->matrice[i][j] != PAS_D_ARC && G->matrice[i][j] < 0)
+            {
+                return 0;
+            }
+        }
+    }
+
+
+    return 1;
+
+}
+
+int verifier_ordonnancement(const Graphe* G)
+{
+    if (verifier_entree(G) == 1 &&
+        verifier_sorties(G) == 1 &&
+        verifier_circuit(G) == 1 &&
+        verifier_arc_negatifs(G) == 1)
+    {
+        return 1;
+    }
+    return 0;
+}
