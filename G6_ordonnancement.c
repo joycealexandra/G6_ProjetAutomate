@@ -32,7 +32,21 @@ int charger_graphe(const char *f, Graphe* G)
 
 void afficher_triplets(const Graphe* G)
 {
+ int n = G->nb_taches + 2; 
+    int i, j, nb_arcs = 0;
 
+    for (i = 0; i < n; i++)
+        for (j = 0; j < n; j++)
+            if (G->matrice[i][j] != PAS_ARC)
+                nb_arcs++;
+
+    printf("* Création du graphe d'ordonnancement :\n");
+    printf("%d sommets\n", n);
+    printf("%d arcs\n", nb_arcs);
+    for (i = 0; i < n; i++)
+        for (j = 0; j < n; j++)
+            if (G->matrice[i][j] != PAS_ARC)
+                printf("%d -> %d = %d\n", i, j, G->matrice[i][j]);
 }
 
 
