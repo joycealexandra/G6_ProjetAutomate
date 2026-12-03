@@ -37,7 +37,7 @@ void afficher_triplets(const Graphe* G)
 
     for (i = 0; i < n; i++)
         for (j = 0; j < n; j++)
-            if (G->matrice[i][j] != PAS_ARC)
+            if (G->matrice[i][j] != PAS_D_ARC)
                 nb_arcs++;
 
     printf("* Création du graphe d'ordonnancement :\n");
@@ -45,12 +45,12 @@ void afficher_triplets(const Graphe* G)
     printf("%d arcs\n", nb_arcs);
     for (i = 0; i < n; i++)
         for (j = 0; j < n; j++)
-            if (G->matrice[i][j] != PAS_ARC)
+            if (G->matrice[i][j] != PAS_D_ARC)
                 printf("%d -> %d = %d\n", i, j, G->matrice[i][j]);
 }
 
 
-int verifier_entree(const Graphe* G)
+int verifier_sommets_entree(const Graphe* G)
 {
     int nb_sommets = G->nb_taches + 2;
 
@@ -171,7 +171,7 @@ int verifier_arc_negatifs(const Graphe* G){
 
 int verifier_ordonnancement(const Graphe* G)
 {
-    if (verifier_entree(G) == 1 &&
+    if (verifier_sommets_entree(G)== 1 &&
         verifier_sorties(G) == 1 &&
         verifier_circuit(G) == 1 &&
         verifier_arc_negatifs(G) == 1)
