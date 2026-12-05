@@ -13,4 +13,5 @@ add_executable(G6_ProjrtAutomate
         Trace/EXECUTION.c
         Fonctions/ORDONNANCEMENT.c
         Fonctions/matrice.c
+        Fonctions/marges.c
 )
