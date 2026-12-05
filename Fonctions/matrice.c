@@ -124,3 +124,54 @@ int charger_graphe(const char *f, Graphe* G)
 
     return 1;
 }
+
+
+void afficher_matrice(const Graphe* G)
+{
+    int n = G->nb_taches + 2;
+    int i, j;
+
+    printf("\n ETAPE 2 : graphe d'ordonnancement\n");
+    afficher_triplets(G);
+
+    printf("\n* Matrice des valeurs :\n");
+
+
+    printf("    ");
+    for (j = 0; j < n; j++)
+        printf("%4d", j);
+    printf("\n");
+
+    // Une ligne par sommet i
+    for (i = 0; i < n; i++)
+    {
+        printf("%4d", i);
+        for (j = 0; j < n; j++)
+        {
+            if (G->matrice[i][j] != PAS_D_ARC)
+                printf("%4d", G->matrice[i][j]);
+            else
+                printf("%4s", "*");
+        }
+        printf("\n");
+    }
+}
+
+void afficher_triplets(const Graphe* G)
+{
+    int n = G->nb_taches + 2;
+    int i, j, nb_arcs = 0;
+
+    for (i = 0; i < n; i++)
+        for (j = 0; j < n; j++)
+            if (G->matrice[i][j] != PAS_D_ARC)
+                nb_arcs++;
+
+    printf("* Création du graphe d'ordonnancement :\n");
+    printf("%d sommets\n", n);
+    printf("%d arcs\n", nb_arcs);
+    for (i = 0; i < n; i++)
+        for (j = 0; j < n; j++)
+            if (G->matrice[i][j] != PAS_D_ARC)
+                printf("%d -> %d = %d\n", i, j, G->matrice[i][j]);
+}
