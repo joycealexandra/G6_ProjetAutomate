@@ -1,0 +1,296 @@
+
+ Graphe d'ordonnancement
+* Création du graphe d'ordonnancement :
+14 sommets
+23 arcs
+0 -> 1 = 0
+0 -> 2 = 0
+1 -> 3 = 10
+1 -> 4 = 10
+1 -> 12 = 10
+2 -> 3 = 10
+2 -> 4 = 10
+3 -> 9 = 9
+3 -> 10 = 9
+4 -> 5 = 5
+4 -> 7 = 5
+4 -> 9 = 5
+5 -> 6 = 4
+5 -> 8 = 4
+6 -> 11 = 2
+6 -> 12 = 2
+7 -> 8 = 2
+8 -> 11 = 4
+9 -> 8 = 8
+9 -> 10 = 8
+10 -> 11 = 12
+11 -> 13 = 2
+12 -> 13 = 20
+
+* Matrice des valeurs :
+       0   1   2   3   4   5   6   7   8   9  10  11  12  13
+   0   *   0   0   *   *   *   *   *   *   *   *   *   *   *
+   1   *   *   *  10  10   *   *   *   *   *   *   *  10   *
+   2   *   *   *  10  10   *   *   *   *   *   *   *   *   *
+   3   *   *   *   *   *   *   *   *   *   9   9   *   *   *
+   4   *   *   *   *   *   5   *   5   *   5   *   *   *   *
+   5   *   *   *   *   *   *   4   *   4   *   *   *   *   *
+   6   *   *   *   *   *   *   *   *   *   *   *   2   2   *
+   7   *   *   *   *   *   *   *   *   2   *   *   *   *   *
+   8   *   *   *   *   *   *   *   *   *   *   *   4   *   *
+   9   *   *   *   *   *   *   *   *   8   *   8   *   *   *
+  10   *   *   *   *   *   *   *   *   *   *   *  12   *   *
+  11   *   *   *   *   *   *   *   *   *   *   *   *   *   2
+  12   *   *   *   *   *   *   *   *   *   *   *   *   *  20
+  13   *   *   *   *   *   *   *   *   *   *   *   *   *   *
+Points d'entree : 0 (total = 1)
+Points de sortie : 13 (total = 1)
+
+* Detection de circuit
+* Methode d'elimination des points d'entree
+Points d'entree : 0 
+Suppression des points d'entree
+Sommets restants : 1 2 3 4 5 6 7 8 9 10 11 12 13 
+Points d'entree : 1 2 
+Suppression des points d'entree
+Sommets restants : 3 4 5 6 7 8 9 10 11 12 13 
+Points d'entree : 3 4 
+Suppression des points d'entree
+Sommets restants : 5 6 7 8 9 10 11 12 13 
+Points d'entree : 5 7 9 
+Suppression des points d'entree
+Sommets restants : 6 8 10 11 12 13 
+Points d'entree : 6 8 10 
+Suppression des points d'entree
+Sommets restants : 11 12 13 
+Points d'entree : 11 12 
+Suppression des points d'entree
+Sommets restants : 13 
+Points d'entree : 13 
+Suppression des points d'entree
+Sommets restants : Aucun
+-> Il n'y a pas de circuit
+
+* Verification des proprietes du graphe :
+- Un seul point d'entree 
+- Un seul point de sortie 
+- Le graphe ne contient pas de circuit
+- Il y'a aucun arc à valeur negative
+
+Ce graphe est un graphe d'ordonnancement.
+
+* Calcul des rangs
+Sommet 0 : Rang 0
+Sommet 1 : Rang 1
+Sommet 2 : Rang 1
+Sommet 3 : Rang 2
+Sommet 4 : Rang 2
+Sommet 5 : Rang 3
+Sommet 6 : Rang 4
+Sommet 7 : Rang 3
+Sommet 8 : Rang 4
+Sommet 9 : Rang 3
+Sommet 10 : Rang 4
+Sommet 11 : Rang 5
+Sommet 12 : Rang 5
+Sommet 13 : Rang 6
+
+* Calcul du calendrier au plus tot
+Sommet 0 : date au plus tot = 0
+Arc 0 -> 1 : 0 + 0 = 0
+Sommet 1 : date au plus tot = 0
+Arc 0 -> 2 : 0 + 0 = 0
+Sommet 2 : date au plus tot = 0
+Arc 1 -> 3 : 0 + 10 = 10
+Arc 2 -> 3 : 0 + 10 = 10
+Sommet 3 : date au plus tot = 10
+Arc 1 -> 4 : 0 + 10 = 10
+Arc 2 -> 4 : 0 + 10 = 10
+Sommet 4 : date au plus tot = 10
+Arc 4 -> 5 : 10 + 5 = 15
+Sommet 5 : date au plus tot = 15
+Arc 4 -> 7 : 10 + 5 = 15
+Sommet 7 : date au plus tot = 15
+Arc 3 -> 9 : 10 + 9 = 19
+Arc 4 -> 9 : 10 + 5 = 15
+Sommet 9 : date au plus tot = 19
+Arc 5 -> 6 : 15 + 4 = 19
+Sommet 6 : date au plus tot = 19
+Arc 5 -> 8 : 15 + 4 = 19
+Arc 7 -> 8 : 15 + 2 = 17
+Arc 9 -> 8 : 19 + 8 = 27
+Sommet 8 : date au plus tot = 27
+Arc 3 -> 10 : 10 + 9 = 19
+Arc 9 -> 10 : 19 + 8 = 27
+Sommet 10 : date au plus tot = 27
+Arc 6 -> 11 : 19 + 2 = 21
+Arc 8 -> 11 : 27 + 4 = 31
+Arc 10 -> 11 : 27 + 12 = 39
+Sommet 11 : date au plus tot = 39
+Arc 1 -> 12 : 0 + 10 = 10
+Arc 6 -> 12 : 19 + 2 = 21
+Sommet 12 : date au plus tot = 21
+Arc 11 -> 13 : 39 + 2 = 41
+Arc 12 -> 13 : 21 + 20 = 41
+Sommet 13 : date au plus tot = 41
+
+Duree totale du projet : 41
+
+* Calcul du calendrier au plus tard
+Sommet 13 : date au plus tard = 41
+Arc 11 -> 13 : 41 - 2 = 39
+Sommet 11 : date au plus tard = 39
+Arc 12 -> 13 : 41 - 20 = 21
+Sommet 12 : date au plus tard = 21
+Arc 6 -> 11 : 39 - 2 = 37
+Arc 6 -> 12 : 21 - 2 = 19
+Sommet 6 : date au plus tard = 19
+Arc 8 -> 11 : 39 - 4 = 35
+Sommet 8 : date au plus tard = 35
+Arc 10 -> 11 : 39 - 12 = 27
+Sommet 10 : date au plus tard = 27
+Arc 5 -> 6 : 19 - 4 = 15
+Arc 5 -> 8 : 35 - 4 = 31
+Sommet 5 : date au plus tard = 15
+Arc 7 -> 8 : 35 - 2 = 33
+Sommet 7 : date au plus tard = 33
+Arc 9 -> 8 : 35 - 8 = 27
+Arc 9 -> 10 : 27 - 8 = 19
+Sommet 9 : date au plus tard = 19
+Arc 3 -> 9 : 19 - 9 = 10
+Arc 3 -> 10 : 27 - 9 = 18
+Sommet 3 : date au plus tard = 10
+Arc 4 -> 5 : 15 - 5 = 10
+Arc 4 -> 7 : 33 - 5 = 28
+Arc 4 -> 9 : 19 - 5 = 14
+Sommet 4 : date au plus tard = 10
+Arc 1 -> 3 : 10 - 10 = 0
+Arc 1 -> 4 : 10 - 10 = 0
+Arc 1 -> 12 : 21 - 10 = 11
+Sommet 1 : date au plus tard = 0
+Arc 2 -> 3 : 10 - 10 = 0
+Arc 2 -> 4 : 10 - 10 = 0
+Sommet 2 : date au plus tard = 0
+Arc 0 -> 1 : 0 - 0 = 0
+Arc 0 -> 2 : 0 - 0 = 0
+Sommet 0 : date au plus tard = 0
+
+* Tableau des calendriers
+Sommet     Rang       Au plus tot     Au plus tard   
+0          0          0               0              
+1          1          0               0              
+2          1          0               0              
+3          2          10              10             
+4          2          10              10             
+5          3          15              15             
+6          4          19              19             
+7          3          15              33             
+8          4          27              35             
+9          3          19              19             
+10         4          27              27             
+11         5          39              39             
+12         5          21              21             
+13         6          41              41             
+
+* Calcul des marges
+
+Sommet 0 :
+Marge totale : 0 - 0 = 0
+Successeur 1 : 0 - 0 - 0 = 0
+Successeur 2 : 0 - 0 - 0 = 0
+Marge libre : 0
+
+Sommet 1 :
+Marge totale : 0 - 0 = 0
+Successeur 3 : 10 - 0 - 10 = 0
+Successeur 4 : 10 - 0 - 10 = 0
+Successeur 12 : 21 - 0 - 10 = 11
+Marge libre : 0
+
+Sommet 2 :
+Marge totale : 0 - 0 = 0
+Successeur 3 : 10 - 0 - 10 = 0
+Successeur 4 : 10 - 0 - 10 = 0
+Marge libre : 0
+
+Sommet 3 :
+Marge totale : 10 - 10 = 0
+Successeur 9 : 19 - 10 - 9 = 0
+Successeur 10 : 27 - 10 - 9 = 8
+Marge libre : 0
+
+Sommet 4 :
+Marge totale : 10 - 10 = 0
+Successeur 5 : 15 - 10 - 5 = 0
+Successeur 7 : 15 - 10 - 5 = 0
+Successeur 9 : 19 - 10 - 5 = 4
+Marge libre : 0
+
+Sommet 5 :
+Marge totale : 15 - 15 = 0
+Successeur 6 : 19 - 15 - 4 = 0
+Successeur 8 : 27 - 15 - 4 = 8
+Marge libre : 0
+
+Sommet 6 :
+Marge totale : 19 - 19 = 0
+Successeur 11 : 39 - 19 - 2 = 18
+Successeur 12 : 21 - 19 - 2 = 0
+Marge libre : 0
+
+Sommet 7 :
+Marge totale : 33 - 15 = 18
+Successeur 8 : 27 - 15 - 2 = 10
+Marge libre : 10
+
+Sommet 8 :
+Marge totale : 35 - 27 = 8
+Successeur 11 : 39 - 27 - 4 = 8
+Marge libre : 8
+
+Sommet 9 :
+Marge totale : 19 - 19 = 0
+Successeur 8 : 27 - 19 - 8 = 0
+Successeur 10 : 27 - 19 - 8 = 0
+Marge libre : 0
+
+Sommet 10 :
+Marge totale : 27 - 27 = 0
+Successeur 11 : 39 - 27 - 12 = 0
+Marge libre : 0
+
+Sommet 11 :
+Marge totale : 39 - 39 = 0
+Successeur 13 : 41 - 39 - 2 = 0
+Marge libre : 0
+
+Sommet 12 :
+Marge totale : 21 - 21 = 0
+Successeur 13 : 41 - 21 - 20 = 0
+Marge libre : 0
+
+Sommet 13 :
+Marge totale : 41 - 41 = 0
+Marge libre : 0
+
+* Tableau des marges
+Sommet     Marge totale    Marge libre    
+0          0               0              
+1          0               0              
+2          0               0              
+3          0               0              
+4          0               0              
+5          0               0              
+6          0               0              
+7          18              10             
+8          8               8              
+9          0               0              
+10         0               0              
+11         0               0              
+12         0               0              
+13         0               0              
+Chemin(s) critique(s) :
+0 -> 1 -> 3 -> 9 -> 10 -> 11 -> 13
+0 -> 1 -> 4 -> 5 -> 6 -> 12 -> 13
+0 -> 2 -> 3 -> 9 -> 10 -> 11 -> 13
+0 -> 2 -> 4 -> 5 -> 6 -> 12 -> 13
