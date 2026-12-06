@@ -48,7 +48,7 @@ int main(void)
             while (getchar() != '\n');
 
             sprintf(fichier, "../Test/table %d.txt", table);
-            sprintf(fichier_trace, "../Trace/trace_table_%d.txt", table);
+            sprintf(fichier_trace, "../Trace/G6_trace_table_%d.txt", table);
 
 
             initialiser_graphe(&graphe);

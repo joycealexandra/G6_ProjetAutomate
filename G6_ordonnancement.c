@@ -243,7 +243,7 @@ int verifier_circuit(const Graphe* G)
     {
         int entrees[max_sommets];
         int nb_entrees = 0;
-
+// recherche des points d'entree
         for (int j = 0; j < nb_sommets; j++)
         {
             if (supprime[j] == 0)
