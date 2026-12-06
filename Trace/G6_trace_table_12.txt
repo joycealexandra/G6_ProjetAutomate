@@ -1,0 +1,91 @@
+
+* Tableau de contraintes
+1 10 
+2 10 
+3 9 1 2 10
+4 5 1 2
+5 4 4
+6 2 5
+7 2 4
+8 4 5 7 9
+9 8 3 4
+10 12 9
+11 2 6 8 10
+12 20 1 6
+
+* Création du graphe d'ordonnancement :
+14 sommets
+23 arcs
+0 -> 1 = 0
+0 -> 2 = 0
+1 -> 3 = 10
+1 -> 4 = 10
+1 -> 12 = 10
+2 -> 3 = 10
+2 -> 4 = 10
+3 -> 9 = 9
+4 -> 5 = 5
+4 -> 7 = 5
+4 -> 9 = 5
+5 -> 6 = 4
+5 -> 8 = 4
+6 -> 11 = 2
+6 -> 12 = 2
+7 -> 8 = 2
+8 -> 11 = 4
+9 -> 8 = 8
+9 -> 10 = 8
+10 -> 3 = 12
+10 -> 11 = 12
+11 -> 13 = 2
+12 -> 13 = 20
+
+* Matrice des valeurs :
+       0   1   2   3   4   5   6   7   8   9  10  11  12  13
+   0   *   0   0   *   *   *   *   *   *   *   *   *   *   *
+   1   *   *   *  10  10   *   *   *   *   *   *   *  10   *
+   2   *   *   *  10  10   *   *   *   *   *   *   *   *   *
+   3   *   *   *   *   *   *   *   *   *   9   *   *   *   *
+   4   *   *   *   *   *   5   *   5   *   5   *   *   *   *
+   5   *   *   *   *   *   *   4   *   4   *   *   *   *   *
+   6   *   *   *   *   *   *   *   *   *   *   *   2   2   *
+   7   *   *   *   *   *   *   *   *   2   *   *   *   *   *
+   8   *   *   *   *   *   *   *   *   *   *   *   4   *   *
+   9   *   *   *   *   *   *   *   *   8   *   8   *   *   *
+  10   *   *   *  12   *   *   *   *   *   *   *  12   *   *
+  11   *   *   *   *   *   *   *   *   *   *   *   *   *   2
+  12   *   *   *   *   *   *   *   *   *   *   *   *   *  20
+  13   *   *   *   *   *   *   *   *   *   *   *   *   *   *
+Points d'entree : 0 (total = 1)
+Points de sortie : 13 (total = 1)
+
+* Detection de circuit
+* Methode d'elimination des points d'entree
+Points d'entree : 0 
+Suppression des points d'entree
+Sommets restants : 1 2 3 4 5 6 7 8 9 10 11 12 13 
+Points d'entree : 1 2 
+Suppression des points d'entree
+Sommets restants : 3 4 5 6 7 8 9 10 11 12 13 
+Points d'entree : 4 
+Suppression des points d'entree
+Sommets restants : 3 5 6 7 8 9 10 11 12 13 
+Points d'entree : 5 7 
+Suppression des points d'entree
+Sommets restants : 3 6 8 9 10 11 12 13 
+Points d'entree : 6 
+Suppression des points d'entree
+Sommets restants : 3 8 9 10 11 12 13 
+Points d'entree : 12 
+Suppression des points d'entree
+Sommets restants : 3 8 9 10 11 13 
+Points d'entree : Aucun
+Il y a un circuit
+
+* Verification des proprietes du graphe :
+- Un seul point d'entree 
+- Un seul point de sortie 
+Circuit détecté dans le graphe !
+- Il y'a aucun arc à valeur negative
+
+Ordonnancement impossible. Choisissez un autre tableau.
