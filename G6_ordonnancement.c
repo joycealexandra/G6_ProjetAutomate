@@ -176,9 +176,9 @@ void afficher_triplets(const Graphe* G)
 int verifier_sommets_entree(const Graphe* G)
 {
     int nb_sommets = G->nb_taches + 2;
-
-
     int nb_entrees = 0;
+
+    printf("Points d'entree : ");
     for (int j = 0; j < nb_sommets; j++)
     {
         int nb_pred = 0;
@@ -189,90 +189,124 @@ int verifier_sommets_entree(const Graphe* G)
         }
         if (nb_pred == 0)
         {
+            printf("%d ", j);
             nb_entrees++;
-
         }
     }
+    if (nb_entrees == 0)
+        printf("aucun");
+    printf("(total = %d)\n", nb_entrees);
+
     return nb_entrees;
 }
-  int verifier_sorties(const Graphe* G){
-    int nb_sommets = G->nb_taches + 2,nb_sorties=0;
 
+int verifier_sorties(const Graphe* G)
+{
+    int nb_sommets = G->nb_taches + 2;
+    int nb_sorties = 0;
+
+    printf("Points de sortie : ");
     for (int k = 0; k < nb_sommets; k++)
     {
         int nb_suc = 0;
         for (int j = 0; j < nb_sommets; j++)
         {
             if (G->matrice[k][j] != PAS_D_ARC)
-            {
                 nb_suc++;
-            }
         }
         if (nb_suc == 0)
+        {
+            printf("%d ", k);
             nb_sorties++;
-
+        }
     }
-   return nb_sorties;
+    if (nb_sorties == 0)
+        printf("aucun");
+    printf("(total = %d)\n", nb_sorties);
+
+    return nb_sorties;
 }
 
 
 
-int verifier_circuit(const Graphe* G){
-        int nb_sommets = G->nb_taches + 2;
-        int deg_entrant[max_sommets] = {0};
-        int supprime[max_sommets] = {0};
-        int nb_supprimes = 0;
+int verifier_circuit(const Graphe* G)
+{
+    int nb_sommets = G->nb_taches + 2;
+    int supprime[max_sommets] = {0};
+    int nb_supprimes = 0;
 
-        // Calcul du degre entrant initial de chaque sommet j
-        for (int i = 0; i < nb_sommets; i++)
+    printf("\n* Detection de circuit\n");
+    printf("* Methode d'elimination des points d'entree\n");
+
+    while (nb_supprimes < nb_sommets)
+    {
+        int entrees[max_sommets];
+        int nb_entrees = 0;
+
+        for (int j = 0; j < nb_sommets; j++)
         {
-            for (int j = 0; j < nb_sommets; j++)
+            if (supprime[j] == 0)
             {
-                if (G->matrice[i][j] != PAS_D_ARC)
+                int nb_pred = 0;
+                for (int i = 0; i < nb_sommets; i++)
                 {
-                    deg_entrant[j]++;
-                }
-            }
-        }
-
-        while (nb_supprimes < nb_sommets)
-        {
-            int entrees[max_sommets];
-            int nb_entrees_tour = 0;
-
-            for (int j = 0; j < nb_sommets; j++)
-            {
-                if (supprime[j] == 0 && deg_entrant[j] == 0)
-                {
-                    entrees[nb_entrees_tour] = j;
-                    nb_entrees_tour++;
-                }
-            }
-
-            if (nb_entrees_tour == 0)
-            {
-                return 0; // Circuit detecte
-            }
-
-            for (int i = 0; i < nb_entrees_tour; i++)
-            {
-                int u = entrees[i];
-                supprime[u] = 1;
-                nb_supprimes++;
-
-                for (int v = 0; v < nb_sommets; v++)
-                {
-                    if (G->matrice[u][v] != PAS_D_ARC)
+                    if (supprime[i] == 0 && G->matrice[i][j] != PAS_D_ARC)
                     {
-                        deg_entrant[v]--;
+                        nb_pred++;
                     }
                 }
+                if (nb_pred == 0)
+                {
+                    entrees[nb_entrees++] = j;
+                }
             }
         }
 
-        return 1;
+        if (nb_entrees == 0)
+        {
+            printf("Points d'entree : Aucun\n");
+            printf("Il y a un circuit\n");
+            return 0;
+        }
+
+        //  Afficher les points d'entree trouves
+        printf("Points d'entree : ");
+        for (int k = 0; k < nb_entrees; k++)
+        {
+            printf("%d ", entrees[k]);
+        }
+        printf("\n");
+
+        //  Supprimer ces points d'entree
+        printf("Suppression des points d'entree\n");
+        for (int k = 0; k < nb_entrees; k++)
+        {
+            supprime[entrees[k]] = 1;
+            nb_supprimes++;
+        }
+
+        //  Afficher les sommets restants
+        printf("Sommets restants : ");
+        if (nb_supprimes == nb_sommets)
+        {
+            printf("Aucun\n");
+        }
+        else
+        {
+            for (int j = 0; j < nb_sommets; j++)
+            {
+                if (supprime[j] == 0)
+                {
+                    printf("%d ", j);
+                }
+            }
+            printf("\n");
+        }
     }
 
+    printf(" Il n'y a pas de circuit\n");
+    return 1;
+}
 
 int verifier_arc_negatifs(const Graphe* G){
     int sommets = G->nb_taches + 2;
@@ -294,16 +328,39 @@ int verifier_arc_negatifs(const Graphe* G){
 
 int verifier_ordonnancement(const Graphe* G)
 {
-    if (verifier_sommets_entree(G)== 1 &&
-        verifier_sorties(G) == 1 &&
-        verifier_circuit(G) == 1 &&
-        verifier_arc_negatifs(G) == 1)
+    int entrees = verifier_sommets_entree(G);
+    int sorties = verifier_sorties(G);
+    int sans_circuit = verifier_circuit(G);
+    int sans_arc_negatif = verifier_arc_negatifs(G);
+
+    printf("\n* Verification des proprietes du graphe :\n");
+
+    if (entrees == 1)
+        printf("- Un seul point d'entree \n");
+    else
+        printf("Il y'a %d points d'entree detectes \n", entrees);
+
+    if (sorties == 1)
+        printf("- Un seul point de sortie \n");
+    else
+        printf("Il y'a %d points de sortie detectes\n", sorties);
+
+    if (sans_circuit == 1)
+        printf("- Le graphe ne contient pas de circuit\n");
+    else
+        printf("Circuit détecté dans le graphe !\n");
+
+    if (sans_arc_negatif == 1)
+        printf("- Il y'a aucun arc à valeur negative\n");
+    else
+        printf("Presence d'arc negatif\n");
+
+    if (entrees == 1 && sorties == 1 && sans_circuit == 1 && sans_arc_negatif == 1)
     {
         return 1;
     }
     return 0;
 }
-
 static void parcourir_chemins_critiques(const Graphe *G, int sommet,int fin, int chemin[], int indice)
 {
     chemin[indice] = sommet;
@@ -335,7 +392,7 @@ void afficher_chemin_critique(const Graphe *G)
     int chemin[max_sommets];
     int fin = G->nb_taches + 1;
 
-    printf("Chemin(s) critique(s) :\n");
+    printf("Chemin critique :\n");
     parcourir_chemins_critiques(G, 0, fin, chemin, 0);
 }
 void marges(Graphe* G)
@@ -411,7 +468,7 @@ void afficher_matrice(const Graphe* G)
     int n = G->nb_taches + 2;
     int i, j;
 
-    printf("\n ETAPE 2 : graphe d'ordonnancement\n");
+
     afficher_triplets(G);
 
     printf("\n* Matrice des valeurs :\n");

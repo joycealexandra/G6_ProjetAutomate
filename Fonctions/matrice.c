@@ -131,7 +131,7 @@ void afficher_matrice(const Graphe* G)
     int n = G->nb_taches + 2;
     int i, j;
 
-    printf("\n ETAPE 2 : graphe d'ordonnancement\n");
+    printf("\n Graphe d'ordonnancement\n");
     afficher_triplets(G);
 
     printf("\n* Matrice des valeurs :\n");
