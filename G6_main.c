@@ -63,6 +63,10 @@ int main(void)
                     printf("Impossible de creer %s\n", fichier_trace);
                     break;
                 }
+                printf("\n* Tableau de contraintes\n");
+                afficher_fichier_console(fichier);
+                printf("\n");
+
                 afficher_matrice(&graphe);
                 int v = verifier_ordonnancement(&graphe);
 

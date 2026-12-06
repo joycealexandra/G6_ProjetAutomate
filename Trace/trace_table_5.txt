@@ -1,5 +1,19 @@
 
- Graphe d'ordonnancement
+* Tableau de contraintes
+1 2 
+2 5 
+3 4 1
+4 2 2 3
+5 5 4
+6 5 5
+7 9 6
+8 2 7
+9 5 8
+10 1 11
+11 1 4
+12 1 3
+13 9 6 12
+
 * Création du graphe d'ordonnancement :
 15 sommets
 18 arcs
@@ -74,7 +88,7 @@ Sommets restants : 14
 Points d'entree : 14 
 Suppression des points d'entree
 Sommets restants : Aucun
--> Il n'y a pas de circuit
+ Il n'y a pas de circuit
 
 * Verification des proprietes du graphe :
 - Un seul point d'entree 
@@ -288,5 +302,5 @@ Sommet     Marge totale    Marge libre
 12         18              11             
 13         7               7              
 14         0               0              
-Chemin(s) critique(s) :
+Chemin critique :
 0 -> 1 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 14

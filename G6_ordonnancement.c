@@ -42,6 +42,7 @@ int charger_graphe(const char *f, Graphe* G)
 
     initialiser_graphe(G);
 
+
     while (fgets(ligne, sizeof(ligne), fichier) != NULL)
     {
         num_ligne++;
